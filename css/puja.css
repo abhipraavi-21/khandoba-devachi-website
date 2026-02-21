@@ -1,0 +1,348 @@
+@import url("./inner.css");
+
+/* ----- Premium Puja Cards (Temple Theme) ----- */
+
+/* Grid container: 3 columns desktop, 2 tablet, 1 mobile */
+.puja-grid{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:24px;
+  margin-top:20px;
+  align-items:stretch;
+}
+
+/* Section container max-width for clean layout */
+.puja-sections{
+  max-width:1200px;
+  margin:0 auto;
+}
+
+/* Premium card container */
+.puja-card{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  padding:26px;
+  border-radius:20px;
+  background:#ffffff;
+  border:1px solid rgba(196,129,63,0.22);
+  box-shadow:0 8px 24px rgba(90,28,18,.05), 0 0 0 0 rgba(196,129,63,0);
+  transition:transform .3s ease, box-shadow .35s ease, border-color .25s ease;
+  overflow:hidden;
+}
+
+/* Top accent strip: gold + maroon highlight */
+.puja-card::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  height:3px;
+  background:linear-gradient(90deg, #c4813f 0%, #d4420a 50%, rgba(196,129,63,.6) 100%);
+  opacity:.85;
+  transition:opacity .3s ease, box-shadow .3s ease;
+}
+
+/* Icon badge: rounded square, cream bg, gold border */
+.puja-card__badge{
+  width:52px;
+  height:52px;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  border-radius:14px;
+  background:#fff3df;
+  border:1px solid rgba(196,129,63,0.35);
+  color:#5a1c12;
+  font-size:24px;
+  line-height:1;
+  margin-bottom:16px;
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.8), 0 1px 3px rgba(196,129,63,.1);
+  transition:background .25s ease, box-shadow .25s ease;
+}
+
+/* Title: serif, deep maroon, 20-22px desktop */
+.puja-card__title{
+  font-family:var(--font-display);
+  font-size:clamp(18px, 1.5vw, 22px);
+  font-weight:700;
+  line-height:1.3;
+  color:#5a1c12;
+  margin:0 0 12px;
+}
+
+/* Description: muted, 15-16px desktop, line-height 1.65 */
+.puja-card__desc{
+  font-size:clamp(14px, 1vw, 16px);
+  line-height:1.65;
+  color:rgba(0,0,0,0.62);
+  margin:0;
+  margin-top:auto;
+}
+
+/* Desktop hover: lift, stronger shadow, accent & badge brighten */
+@media (hover: hover){
+  .puja-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 16px 36px rgba(90,28,18,.1), 0 0 0 1px rgba(196,129,63,.25), 0 6px 20px rgba(196,129,63,.08);
+    border-color:rgba(196,129,63,.3);
+  }
+  .puja-card:hover::before{
+    opacity:1;
+    box-shadow:0 2px 8px rgba(212,66,10,.2);
+  }
+  .puja-card:hover .puja-card__badge{
+    background:#fff7e6;
+    box-shadow:inset 0 1px 2px rgba(255,255,255,.9), 0 2px 6px rgba(196,129,63,.15);
+  }
+}
+
+/* Mobile: no hover lift, only active press */
+@media (hover: none){
+  .puja-card:hover{
+    transform:none;
+    box-shadow:0 8px 24px rgba(90,28,18,.05), 0 0 0 0 rgba(196,129,63,0);
+    border-color:rgba(196,129,63,0.22);
+  }
+  .puja-card:hover::before{opacity:.85}
+  .puja-card:hover .puja-card__badge{background:#fff3df}
+  .puja-card:active{
+    transform:scale(0.99);
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce){
+  .puja-card,
+  .puja-card__badge,
+  .puja-card::before{
+    transition:none;
+  }
+  .puja-card:hover{
+    transform:none;
+  }
+}
+
+/* Tablet: 2 columns, smaller gap */
+@media (max-width: 991px){
+  .puja-grid{
+    grid-template-columns:repeat(2, 1fr);
+    gap:18px;
+  }
+  .puja-card{
+    padding:22px;
+  }
+}
+
+/* Mobile: 1 column, compact padding */
+@media (max-width: 767px){
+  .puja-grid{
+    grid-template-columns:1fr;
+    gap:16px;
+  }
+  .puja-card{
+    padding:20px;
+  }
+  .puja-card__badge{
+    width:44px;
+    height:44px;
+    font-size:20px;
+    margin-bottom:14px;
+  }
+  .puja-card__title{
+    font-size:18px;
+  }
+  .puja-card__desc{
+    font-size:14px;
+  }
+}
+
+/* ----- View Photos button + reusable modal ----- */
+.puja-card__actions{
+  margin-top:16px;
+  display:flex;
+  justify-content:center;
+}
+
+.view-photos-btn{
+  border:1px solid rgba(128,0,0,.28);
+  background:linear-gradient(180deg,#fff9f0,#fff2df);
+  color:#5a1c12;
+  border-radius:999px;
+  padding:8px 14px;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.01em;
+  cursor:pointer;
+  transition:transform .2s ease, box-shadow .25s ease, border-color .25s ease, background .2s ease;
+  box-shadow:0 8px 18px rgba(90,28,18,.08);
+}
+
+.view-photos-btn:hover{
+  transform:translateY(-1px);
+  box-shadow:0 12px 24px rgba(90,28,18,.14);
+  border-color:rgba(128,0,0,.4);
+  background:linear-gradient(180deg,#fffef8,#fff6e8);
+}
+
+.view-photos-btn:active{
+  transform:translateY(0);
+}
+
+.puja-photo-modal{
+  position:fixed;
+  inset:0;
+  z-index:10030;
+  display:none;
+  place-items:center;
+  padding:20px;
+}
+
+.puja-photo-modal.open{
+  display:grid;
+}
+
+.puja-photo-modal__overlay{
+  position:absolute;
+  inset:0;
+  background:rgba(20,10,6,.52);
+  backdrop-filter:blur(4px);
+}
+
+.puja-photo-modal__dialog{
+  position:relative;
+  width:min(860px,100%);
+  height:min(82vh,760px);
+  max-height:min(82vh,760px);
+  overflow:hidden;
+  border-radius:22px;
+  border:1px solid rgba(196,129,63,.32);
+  background:#fff;
+  box-shadow:0 28px 60px rgba(0,0,0,.28);
+  padding:22px;
+  display:grid;
+  grid-template-rows:auto minmax(0,1fr) auto;
+  gap:16px;
+}
+
+.puja-photo-modal__close{
+  position:absolute;
+  top:12px;
+  right:12px;
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  border:1px solid rgba(128,0,0,.18);
+  background:#fff;
+  color:#5a1c12;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  transition:background .2s ease, transform .2s ease;
+}
+
+.puja-photo-modal__close:hover{
+  background:#fff6e8;
+  transform:translateY(-1px);
+}
+
+.puja-photo-modal__close svg{
+  width:18px;
+  height:18px;
+  display:block;
+}
+
+.puja-photo-modal__title{
+  margin:0;
+  padding-right:50px;
+  color:#5a1c12;
+  font-family:var(--font-display);
+  font-size:clamp(20px,2vw,28px);
+  line-height:1.25;
+}
+
+.puja-photo-modal__gallery{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-rows:repeat(2,minmax(0,1fr));
+  gap:12px;
+  min-height:0;
+  overflow:hidden;
+}
+
+.puja-photo-modal__gallery img{
+  width:100%;
+  height:100%;
+  aspect-ratio:auto;
+  object-fit:cover;
+  border-radius:14px;
+  border:1px solid rgba(196,129,63,.24);
+  box-shadow:0 8px 18px rgba(0,0,0,.1);
+  background:#f6efe6;
+}
+
+.puja-photo-modal__footer{
+  margin-top:4px;
+  padding-top:10px;
+  border-top:1px solid rgba(196,129,63,.2);
+  display:flex;
+  justify-content:center;
+}
+
+.puja-photo-modal__book{
+  min-width:190px;
+  padding:12px 26px;
+  border-radius:999px;
+  border:1px solid rgba(128,0,0,.34);
+  background:linear-gradient(135deg,#7a2d12 0%, #a64217 48%, #d9802b 100%);
+  color:#fff;
+  font-size:clamp(16px,1.2vw,19px);
+  font-weight:700;
+  letter-spacing:.01em;
+  box-shadow:0 12px 24px rgba(128,0,0,.24), inset 0 1px 0 rgba(255,255,255,.28);
+  text-decoration:none;
+  transition:transform .2s ease, box-shadow .25s ease, filter .2s ease;
+}
+
+.puja-photo-modal__book:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.04);
+  box-shadow:0 16px 30px rgba(128,0,0,.3), inset 0 1px 0 rgba(255,255,255,.34);
+}
+
+.puja-photo-modal__book:active{
+  transform:translateY(0);
+  box-shadow:0 10px 20px rgba(128,0,0,.22), inset 0 1px 0 rgba(255,255,255,.24);
+}
+
+@media (max-width: 640px){
+  .puja-photo-modal{
+    padding:14px;
+  }
+
+  .puja-photo-modal__dialog{
+    padding:16px;
+    border-radius:16px;
+    gap:10px;
+    height:80vh;
+    max-height:80vh;
+  }
+
+  .puja-photo-modal__gallery{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-rows:repeat(2,minmax(0,1fr));
+    gap:8px;
+  }
+
+  .puja-photo-modal__title{
+    font-size:clamp(18px,5vw,22px);
+    line-height:1.2;
+  }
+
+  .puja-photo-modal__book{
+    min-width:170px;
+    padding:11px 22px;
+    font-size:18px;
+  }
+}

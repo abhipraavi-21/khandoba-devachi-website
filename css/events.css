@@ -1,0 +1,215 @@
+@import url("./inner.css");
+
+/* Events page palette */
+.events-page{
+  --saffron:#d97a2b;
+  --deep-maroon:#5a1a1a;
+  --gold-accent:#d8a64d;
+  --off-white:#fdf7ee;
+  background-color:var(--off-white);
+}
+
+.events-page .page-hero{
+  background:
+    radial-gradient(980px 380px at 12% -10%, rgba(216, 166, 77, 0.32), transparent 60%),
+    radial-gradient(760px 340px at 88% 0%, rgba(217, 122, 43, 0.24), transparent 60%);
+}
+
+.events-page .page-hero::before{
+  background:
+    radial-gradient(circle at 22% 18%, rgba(216, 166, 77, 0.32), rgba(0,0,0,0) 55%),
+    linear-gradient(90deg, rgba(90, 26, 26, 0.18), rgba(255,255,255,0));
+}
+
+.events-page .page-hero .h1{
+  color:var(--deep-maroon);
+  font-size:clamp(2.1rem, 1.4rem + 2.2vw, 3rem);
+}
+
+.events-page .page-hero .meta{
+  color:rgba(53, 34, 34, 0.78);
+  max-width:60ch;
+}
+
+/* Festival, Yatra & Utsav Schedule */
+.festival-section {
+  background:
+    radial-gradient(900px 360px at 12% -10%, rgba(216, 166, 77, 0.18), transparent 60%),
+    radial-gradient(700px 320px at 88% 0%, rgba(217, 122, 43, 0.14), transparent 60%),
+    var(--off-white);
+}
+
+.festival-header {
+  max-width: 760px;
+  margin-bottom: 28px;
+}
+
+.festival-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+  grid-auto-rows: 1fr;
+}
+
+.festival-card {
+  background: #fffdf9;
+  border-radius: 18px;
+  border: 1px solid rgba(90, 26, 26, 0.12);
+  box-shadow: 0 10px 24px rgba(90, 26, 26, 0.12);
+  padding: 20px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.festival-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(216, 166, 77, 0.08), transparent 60%);
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.festival-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.festival-card__icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  font-size: 1.35rem;
+  background: rgba(216, 166, 77, 0.18);
+  color: var(--deep-maroon);
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px rgba(216, 166, 77, 0.35);
+  transition: transform 240ms ease;
+}
+
+.festival-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.festival-badge {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(216, 166, 77, 0.45);
+  color: var(--deep-maroon);
+  background: rgba(217, 122, 43, 0.12);
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.festival-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.festival-card__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--deep-maroon);
+}
+
+.festival-card__meta {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--deep-maroon);
+  text-transform: none;
+}
+
+.festival-card__desc {
+  margin: 0;
+  color: #3b2c2c;
+  line-height: 1.6;
+  text-align: justify;
+  text-wrap: pretty;
+}
+
+.festival-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(216, 166, 77, 0.8);
+  box-shadow: 0 18px 32px rgba(90, 26, 26, 0.18), 0 0 0 1px rgba(216, 166, 77, 0.6);
+}
+
+.festival-card:hover .festival-card__icon {
+  transform: rotate(8deg) scale(1.06);
+}
+
+/* Compact highlight cards */
+.festival-highlights .festival-grid {
+  gap: 18px;
+}
+
+.festival-card--compact {
+  padding: 18px 18px 20px;
+  min-height: 210px;
+}
+
+.festival-card--compact .festival-card__icon {
+  width: 40px;
+  height: 40px;
+  font-size: 1.2rem;
+}
+
+/* Scroll reveal: fade-up + scale-in with stagger */
+.festival-card.reveal {
+  opacity: 0;
+  transform: translateY(16px) scale(0.98);
+  transition: opacity 520ms ease, transform 520ms ease;
+  transition-delay: var(--delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.festival-card.reveal.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@media (min-width: 720px) {
+  .festival-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .festival-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .festival-card,
+  .festival-card.reveal {
+    transition: none;
+  }
+  .festival-card.reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .festival-card:hover .festival-card__icon {
+    transform: none;
+  }
+}

@@ -1,0 +1,251 @@
+﻿<!doctype html>
+<html lang="mr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <base href="./" />
+    <title>गॅलरी - श्री खंडोबा देवाची</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Marathi&family=Eczar:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/inner.css" />
+    <link rel="stylesheet" href="css/gallery.css" />
+  </head>
+  <body>
+    <div id="preloader" class="preloader" aria-hidden="true">
+      <div class="preloader-inner">
+        <div class="preloader-logo"><svg class="om-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/><text x="50%" y="53%" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-size="34" font-family="'Tiro Devanagari Marathi','Noto Serif Devanagari',serif">ॐ</text></svg></div>
+        <div class="preloader-spinner"></div>
+        <div class="preloader-text" data-i18n="preloader_loading">Loading...</div>
+      </div>
+    </div>
+    <header class="header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html">
+          <div class="brand-mark"><svg class="om-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/><text x="50%" y="53%" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-size="34" font-family="'Tiro Devanagari Marathi','Noto Serif Devanagari',serif">ॐ</text></svg></div>
+          <div class="brand-title">
+            <span data-i18n="brand_name">श्री खंडोबा देवाची</span>
+            <small data-i18n="brand_tag">भक्ती • श्रद्धा • परंपरा</small>
+          </div>
+        </a>
+
+        <nav class="nav" aria-label="Primary">
+          <a data-nav-link href="index.html" data-i18n="nav_home">मुख्यपृष्ठ</a>
+          <a data-nav-link href="about.html" data-i18n="nav_about">मंदिर परिचय</a>
+          <a data-nav-link href="puja.html" data-i18n="nav_puja">पूजा व सेवा</a>
+          <a data-nav-link href="events.html" data-i18n="nav_events">उत्सव व विधी</a>
+          <a data-nav-link href="gallery.html" data-i18n="nav_gallery">गॅलरी</a>
+          <a data-nav-link href="contact.html" data-i18n="nav_contact">संपर्क</a>
+        </nav>
+
+        <div class="header-actions">
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" data-lang="en">EN</button>
+            <button type="button" data-lang="mr" class="active">मराठी</button>
+          </div>
+          <button class="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer" data-hamburger>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-drawer" id="mobile-drawer" data-mobile-drawer aria-hidden="true">
+      <div class="nav-overlay" data-drawer-close aria-label="Close menu"></div>
+      <div class="mobile-panel" role="dialog" aria-modal="true" aria-label="Menu">
+        <div class="mobile-panel-head">
+          <span class="badge" data-i18n="brand_name">श्री खंडोबा देवाची</span>
+          <button class="mobile-close" type="button" data-drawer-close aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6L18 18M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+        </div>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="mr" class="active">मराठी</button>
+        </div>
+        <nav class="mobile-nav" aria-label="Mobile">
+          <a data-drawer-close href="index.html" data-i18n="nav_home">मुख्यपृष्ठ</a>
+          <a data-drawer-close href="about.html" data-i18n="nav_about">मंदिर परिचय</a>
+          <a data-drawer-close href="puja.html" data-i18n="nav_puja">पूजा व सेवा</a>
+          <a data-drawer-close href="events.html" data-i18n="nav_events">उत्सव व विधी</a>
+          <a data-drawer-close href="gallery.html" data-i18n="nav_gallery">गॅलरी</a>
+          <a data-drawer-close href="contact.html" data-i18n="nav_contact">संपर्क</a>
+        </nav>
+      </div>
+    </div>
+
+    <main>
+      <section class="page-hero">
+        <div class="container inner">
+          <div class="breadcrumbs">
+            <a href="index.html" data-i18n="crumbs_home">मुख्यपृष्ठ</a>
+            <span class="sep">/</span>
+            <span data-i18n="nav_gallery">गॅलरी</span>
+          </div>
+          <h1 class="h1" style="margin-top:14px" data-i18n="gallery_title">गॅलरी</h1>
+          <p class="p meta" data-i18n="gallery_subtitle">मंदिर, पूजा आणि उत्सवांचे क्षण—फोटोवर क्लिक करून पाहा.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="badge"></div>
+          <div class="gallery-grid" data-gallery>
+            <div class="gallery-item gallery-card" data-gallery-item data-full="https://i.pinimg.com/736x/a3/7d/76/a37d76ed189a47920e9b8f2a62871b89.jpg" data-caption="Temple">
+              <div class="gallery-card__media">
+                <img class="gallery-card__img" src="https://i.pinimg.com/736x/a3/7d/76/a37d76ed189a47920e9b8f2a62871b89.jpg" alt="Temple" loading="lazy" />
+              </div>
+              <div class="gallery-card__body"><span class="gallery-card__title cap" data-i18n="gallery_card_1">मंदिर दर्शन</span></div>
+            </div>
+            <div class="gallery-item gallery-card" data-gallery-item data-full="https://i.pinimg.com/1200x/79/3f/4d/793f4d64a46b3c2217e5a1d0983c3411.jpg" data-caption="Puja">
+              <div class="gallery-card__media">
+                <img class="gallery-card__img" src="https://i.pinimg.com/1200x/79/3f/4d/793f4d64a46b3c2217e5a1d0983c3411.jpg" alt="Puja" loading="lazy" />
+              </div>
+              <div class="gallery-card__body"><span class="gallery-card__title cap" data-i18n="gallery_card_2">पूजा विधी</span></div>
+            </div>
+            <div class="gallery-item gallery-card" data-gallery-item data-full="https://i.pinimg.com/1200x/7f/3a/25/7f3a2556831399b81a9af09d6fbc1ff8.jpg" data-caption="Festival">
+              <div class="gallery-card__media">
+                <img class="gallery-card__img" src="https://i.pinimg.com/1200x/7f/3a/25/7f3a2556831399b81a9af09d6fbc1ff8.jpg" alt="Festival" loading="lazy" />
+              </div>
+              <div class="gallery-card__body"><span class="gallery-card__title cap" data-i18n="gallery_card_3">उत्सव क्षण</span></div>
+            </div>
+            <div class="gallery-item gallery-card" data-gallery-item data-full="https://i.pinimg.com/736x/bb/4b/99/bb4b99f5d78182ad78ca70db5aa298e3.jpg" data-caption="Jejuri">
+              <div class="gallery-card__media">
+                <img class="gallery-card__img" src="https://i.pinimg.com/736x/bb/4b/99/bb4b99f5d78182ad78ca70db5aa298e3.jpg" alt="Jejuri" loading="lazy" />
+              </div>
+              <div class="gallery-card__body"><span class="gallery-card__title cap" data-i18n="gallery_card_4">जेजुरी परिसर</span></div>
+            </div>
+            <div class="gallery-item gallery-card" data-gallery-item data-full="https://i.pinimg.com/736x/2d/ea/3c/2dea3c75b04730a9b629b05f1a406406.jpg" data-caption="Naivedya">
+              <div class="gallery-card__media">
+                <img class="gallery-card__img" src="https://i.pinimg.com/736x/2d/ea/3c/2dea3c75b04730a9b629b05f1a406406.jpg" alt="Naivedya" loading="lazy" />
+              </div>
+              <div class="gallery-card__body"><span class="gallery-card__title cap" data-i18n="gallery_card_5">नैवेद्य</span></div>
+            </div>
+            <div class="gallery-item gallery-card" data-gallery-item data-full="https://i.pinimg.com/736x/97/df/7b/97df7b9793fa7e4e74c05035a6177d22.jpg" data-caption="Devotion">
+              <div class="gallery-card__media">
+                <img class="gallery-card__img" src="https://i.pinimg.com/736x/97/df/7b/97df7b9793fa7e4e74c05035a6177d22.jpg" alt="Devotion" loading="lazy" />
+              </div>
+              <div class="gallery-card__body"><span class="gallery-card__title cap" data-i18n="gallery_card_6">भक्तीभाव</span></div>
+            </div>
+          </div>
+          <div class="gallery-admin-entry">
+            <button class="btn btn-saffron btn-sm admin-login-btn" type="button" data-admin-open data-i18n="gallery_admin_open">Admin Login</button>
+            <span class="admin-status" data-admin-status data-i18n="gallery_admin_status" role="status" aria-live="polite" hidden></span>
+          </div>
+        </div>
+      </section>
+
+      <div class="lightbox" data-lightbox>
+        <div class="lightbox-card">
+          <div class="lightbox-top">
+            <strong data-lightbox-caption></strong>
+            <button type="button" data-lightbox-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6L18 18M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+          </div>
+          <div class="lightbox-body">
+            <img data-lightbox-img alt="" />
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-modal" data-admin-modal aria-hidden="true">
+        <div class="admin-modal__overlay" data-admin-close></div>
+        <div class="admin-modal__card" role="dialog" aria-modal="true" aria-label="Admin Login">
+          <button class="admin-modal__close" type="button" data-admin-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6L18 18M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+          <div class="admin-card__head">
+            <span class="badge" data-i18n="gallery_admin_badge">Admin Access</span>
+            <h2 class="h2" data-i18n="gallery_admin_title">Gallery Admin</h2>
+            <p class="p meta" data-i18n="gallery_admin_note">Only admin can upload images and videos.</p>
+          </div>
+
+          <form class="admin-login" data-admin-login>
+            <div class="field">
+              <label for="admin-username" data-i18n="gallery_admin_username">Username</label>
+              <input id="admin-username" name="username" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" maxlength="64" required />
+            </div>
+            <div class="field">
+              <label for="admin-password" data-i18n="gallery_admin_password">Password</label>
+              <input id="admin-password" name="password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="128" required />
+            </div>
+            <div class="form-actions">
+              <button class="btn ripple" type="submit" data-i18n="gallery_admin_login">Login</button>
+              <span class="form-output" data-admin-login-msg role="status" aria-live="polite"></span>
+            </div>
+          </form>
+
+          <div class="admin-upload" data-admin-panel hidden>
+            <div class="admin-actions">
+              <label class="file-input">
+                <input type="file" data-admin-files multiple accept="image/*,video/*" />
+                <span data-i18n="gallery_admin_select">Select images or videos</span>
+              </label>
+              <button class="btn btn-outline" type="button" data-admin-logout data-i18n="gallery_admin_logout">Logout</button>
+            </div>
+            <p class="p meta" data-i18n="gallery_admin_hint">Uploads appear instantly in the gallery below.</p>
+            <span class="form-output" data-admin-upload-msg role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer" data-footer-reveal>
+      <div class="container">
+        <div class="footer-inner">
+          <div class="footer-grid">
+            <div class="footer-col footer-about">
+              <h4 data-i18n="footer_about_title">श्री खंडोबा देवाची</h4>
+              <p class="footer-about-name" data-i18n="footer_name">श्री सदानंद बाळकृष्ण बारभाई</p>
+              <div class="footer-about-address">
+                <p class="footer-address-line" data-i18n="footer_address_line1">Shri Khandoba Devachi First Step,</p>
+                <p class="footer-address-line" data-i18n="footer_address_line2">Nandi Chowk, House No. 1135,</p>
+                <p class="footer-address-line" data-i18n="footer_address_line3">Jejuri, Taluka: Purandar,</p>
+                <p class="footer-address-line" data-i18n="footer_address_line4">District: Pune – 412 303</p>
+              </div>
+            </div>
+            <div class="footer-col footer-links">
+              <h4 data-i18n="footer_quick">Quick Links</h4>
+              <p><a href="index.html" data-i18n="nav_home">मुख्यपृष्ठ</a></p>
+              <p><a href="about.html" data-i18n="nav_about">मंदिर परिचय</a></p>
+              <p><a href="puja.html" data-i18n="nav_puja">पूजा व सेवा</a></p>
+              <p><a href="events.html" data-i18n="nav_events">उत्सव व विधी</a></p>
+              <p><a href="gallery.html" data-i18n="nav_gallery">गॅलरी</a></p>
+              <p><a href="contact.html" data-i18n="nav_contact">संपर्क</a></p>
+            </div>
+            <div class="footer-col footer-address">
+              <h4 data-i18n="footer_address_title">Contact Information</h4>
+              <div class="footer-address-block">
+                <p class="footer-contact-line"><strong><span data-i18n="footer_contact_number">Contact Number:</span></strong> <a href="tel:+919822992235">98 22 99 22 35</a></p>
+                <p class="footer-contact-line"><strong><span data-i18n="footer_whatsapp">WhatsApp Contact:</span></strong> <a href="https://wa.me/919822872235">98 22 87 22 35</a></p>
+                <p class="footer-contact-line"><strong><span data-i18n="footer_email_id">Email ID:</span></strong> <a href="mailto:sadabarbhai99@gmail.com">sadabarbhai99@gmail.com</a></p>
+              </div>
+              <div class="footer-social">
+                <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+                <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+                <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+                <a href="https://wa.me/919000000000" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+              </div>
+            </div>
+            <div class="footer-col footer-map">
+              <iframe title="Jejuri Temple Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Jejuri%20Temple&output=embed"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-bottom-inner" data-i18n="footer_copy">© श्री खंडोबा देवाची. सर्व हक्क राखीव.</div>
+      </div>
+    </footer>
+
+    <div class="fab-wrap">
+      <a class="fab wa-float" href="https://wa.me/919000000000" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      </a>
+      <button class="fab to-top" type="button" data-scroll-top aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 18V6M12 6l-5 5M12 6l5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>
+
+
+
+
+
